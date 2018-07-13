@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config>
+  <periodic-table>../input/elements.xml</periodic-table>
+  <tersoff>../input/tersoff.xml</tersoff>
+  <material-file>../input/materials.xml</material-file>
+  <material-name>InAs</material-name>
+  <size>
+    <dimension1>28</dimension1>
+    <dimension2>28</dimension2>
+    <dimension3>8</dimension3>
+  </size>
+  <growth-dimension>3</growth-dimension>
+  <switch>calc-energy</switch>
+  <neighbor-layers>1</neighbor-layers>
+  <output>../data/InAs_GaSb/lattice.xml</output>
+  <xyz>../data/InAs_GaSb/step1.xyz</xyz>
+  <log>../data/InAs_GaSb/lattice.log</log>
+</config>

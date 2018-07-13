@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config>
+  <periodic-table>../input/elements.xml</periodic-table>
+  <tersoff>../input/tersoff.xml</tersoff>
+  <input>../data/InAs_GaSb/lattice.xml</input>
+  <material-file>../input/materials.xml</material-file>
+  <material-name>InAs</material-name>
+  <start-index>8</start-index>
+  <stop-index>14</stop-index>
+  <interface-atoms>5</interface-atoms>
+  <interface-positions>10</interface-positions>
+  <max-displacement>3e-2</max-displacement>
+  <runs>5</runs>
+  <neighbor-layers>1</neighbor-layers>
+  <output>../data/InAs_GaSb/interface.xml</output>
+  <log>../data/InAs_GaSb/interface.log</log>
+  <journal-preamble>../data/InAs_GaSb/journal/</journal-preamble>
+  <xyz>../data/InAs_GaSb/interface</xyz>
+</config>

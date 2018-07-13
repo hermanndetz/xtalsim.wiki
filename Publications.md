@@ -1,20 +1,18 @@
-# Publications
-
 The following list contains publications that were realized with xtalsim (or its pre-versions).
 
-__2016__
+##2016
 
 J. Maier and H. Detz, 
 _Atomistic modeling of interfaces in III-V semiconductor superlatices_, 
 Phys. Status Solidi B __253__(4), 613-622 (2016), [doi](https://dx.doi.org/10.1002/pssb.201552496)
 
-__2015__
+##2015
 
 H. Detz, 
 _Thermal expansion of III-V materials in atomistic models using empirical Tersoff potentials_, 
 Electron. Lett. __51__(18), 1455-1457 (2015), [doi](https://dx.doi.org/10.1049/el.2015.1302)
 
-__2013__
+##2013
 
 H. Detz and G. Strasser, 
 _Atomistic modeling of bond lengths in random and ordered III-V alloys_, 
