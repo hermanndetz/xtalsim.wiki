@@ -49,9 +49,7 @@ using the example configuration in [latticeConfig.xml](examples/ex1/latticeConfi
 </config>
 ```
 
-At the beginning several input files are specified whose purpose will be
-described in detail in the next \ref internals "section". Since we
-want to start with _InAs_ we specify it by name
+At the beginning several required input files are defined. These are described in more detail [here](here). Since we want to start with _InAs_ we specify it by name
 (_material-name_). The lattice shall be 28 atomic layers in _x_ and
 _y_ direction and just 8 in the _z_ one (_size_) as the latter is
 the designated growth direction (_growth-dimension_). We also want
