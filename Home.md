@@ -3,8 +3,9 @@ Information is grouped into the following sections:
 
 * [Applications](Applications)
 * [Library Internals]()
+* [Embedded Libraries](Credits)
 
 Further information on contributors and resulting publications:
 
-* [Contributors](Credits)
-* [Publicatios](Publications)
+* [Contributors](Contributors)
+* [Publications](Publications)
