@@ -7,5 +7,5 @@ Information is grouped into the following sections:
 
 Further information on contributors and resulting publications:
 
-* [Contributors](Contributors)
+* [Acknowledgements](Acknowledgements)
 * [Publications](Publications)
