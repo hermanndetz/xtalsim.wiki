@@ -1,8 +1,8 @@
 The following sections describe the the individual applications that are provided with the xtalsim suite. These allow to realize basic simulations and illustrate the use of the library functions in libXtalsim.
 
 * [LatticeGenerator](Applications#latticegenerator)
-* InterfaceGenerator
-* Optimizer
+* [InterfaceGenerator](Applications#interfacegenerator)
+* [Optimizer](Applications#optimizer)
 * Evaluator
 * Extractor
 * Visualize
@@ -74,4 +74,106 @@ In the third step we essentially repeat the second one with the
 difference that the material name is now _InAs_ again and a different
 _XYZ_ is chosen. Finally the complete lattice was created and can be
 found in the output file.
+
+## InterfaceGenerator
+
+The InterfaceGenerator introduces an energetically optimized interface in an
+existing lattice between two layers of differing materials. In our
+example we want to generate the roughness between the first (\a InAs)
+and second (\a GaSb) layer. A detailled description of the complete
+procedure can be found \ref interfaceCreation "here".
+
+To start the generation we execute
+
+```sh
+InterfaceGenerator --config ../src/doc/ex1/interfaceConfig.xml
+```
+
+with the configuration file [interfaceConfig.xml](examples/ex1/latticeConfig.xml)
+
+```xml
+<?xml version="1.0"?>
+<config>
+  <periodic-table>../input/elements.xml</periodic-table>
+  <tersoff>../input/tersoff.xml</tersoff>
+  <input>../data/InAs_GaSb/lattice.xml</input>
+  <material-file>../input/materials.xml</material-file>
+  <material-name>InAs</material-name>
+  <start-index>8</start-index>
+  <stop-index>14</stop-index>
+  <interface-atoms>5</interface-atoms>
+  <interface-positions>10</interface-positions>
+  <max-displacement>3e-2</max-displacement>
+  <runs>5</runs>
+  <neighbor-layers>1</neighbor-layers>
+  <output>../data/InAs_GaSb/interface.xml</output>
+  <log>../data/InAs_GaSb/interface.log</log>
+  <journal-preamble>../data/InAs_GaSb/journal/</journal-preamble>
+  <xyz>../data/InAs_GaSb/interface</xyz>
+</config>
+```
+
+After the input files are defined we specify which material should be
+used for the interface (_material-name_), in our case _InAs_, the
+index of the layer the interface should start at (_start-index_) and
+where it should stop (_stop-index_). Please note that these indices
+start at 0, meaning that the 8th layer is in this case the first
+atomic layer of _GaSb_. Furthermore it is defined how many interface
+atoms shall be introduced (_interface-atoms_) and how many different
+positions for each single one shall be examined
+(_interface-positions_). The following parameters
+(_max-displacement_, _runs_ and _neighbor-layers_) are required
+by the following local optimization step. For a detailled description
+of these please refer to [interface generation](). Finally several output
+files and paths are defined, e.g., where to write the log or journal (a 
+log that can be processed automatically) file to. A description on these
+can be found [output files]().
+
+## Optimizer
+
+The interface is already locally optimized, the whole crystal however
+is not. This is carried out using the application Optimizer. It is capable
+of scaling (parts of) the crystal and relaxing the bonds by Metropolis
+Monte Carlo simulations, which
+displace each atom in a random direction by a random amount and check
+if the total energy was reduced.
+
+In our example we run the Optimizer as follows:
+
+```sh
+Optimizer --config ../src/doc/ex1/optimizerConfig.xml
+```
+
+with the configuration file
+[optimizerConfig.xml](examples/ex1/optimizerConfig.xml)
+
+```xml
+<?xml version="1.0"?>
+<config>
+  <periodic-table>../input/elements.xml</periodic-table>
+  <tersoff>../input/tersoff.xml</tersoff>
+  <input>../data/InAs_GaSb/interface.xml</input>
+  <mmc-probability>100</mmc-probability>
+  <min-displacement>9e-3</min-displacement>
+  <max-displacement>3e-2</max-displacement>
+  <scaling-probability>10</scaling-probability>
+  <min-scaling>0</min-scaling>
+  <max-scaling>0.1</max-scaling>
+  <neighbor-layers>1</neighbor-layers>
+  <runs>200</runs>
+  <check-runs>20</check-runs>
+  <energy-drop>3</energy-drop>
+  <reduction>3</reduction>
+  <min-energy>1e-4</min-energy>
+  <switch>dynamic-optimization</switch>
+  <switch>print-statistics</switch>
+  <output>../data/InAs_GaSb/optimized.xml</output>
+  <log>../data/InAs_GaSb/optimizer.log</log>
+  <xyz>../data/InAs_GaSb/optimized.xyz</xyz>
+  <journal-preamble>../data/InAs_GaSb/journal/</journal-preamble>
+</config>
+```
+
+For a detailled description of the single parameters please refer to
+the [optimization section]().
 
