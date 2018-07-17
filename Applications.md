@@ -1,6 +1,6 @@
 The following sections describe the the individual applications that are provided with the xtalsim suite. These allow to realize basic simulations and illustrate the use of the library functions in libXtalsim.
 
-* LatticeGenerator
+* [LatticeGenerator](#latticegenerator)
 * InterfaceGenerator
 * Optimizer
 * Evaluator
@@ -9,7 +9,8 @@ The following sections describe the the individual applications that are provide
 
 All applications can either be configured via command line parameters or via configuration files. Command line arguments always override settings defined in files.
 
-## LatticeGenerator
+##LatticeGenerator
+(#latticegenerator)
 
 As its name indicates this application is responsible to create the crystal
 lattice and place the atoms at their corresponding positions. Currently only
