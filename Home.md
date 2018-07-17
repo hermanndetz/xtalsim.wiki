@@ -1,1 +1,10 @@
-Welcome to the xtalsim wiki!
+These pages provide a more in-depth documentation for the xtalsim suite.
+Information is grouped into the following sections:
+
+* [Applications](Applications)
+* [Library Internals]()
+
+Further information on contributors and resulting publications:
+
+* [Contributors](Credits)
+* [Publicatios](Publications)
