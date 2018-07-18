@@ -1,6 +1,14 @@
 The following paragraphs provide an overview on the xtalsim library to allow
 a higher level of control when running simulations.
 
+__Quick Links__
+
+[File Handling](Library-Internals#filehandling)
+
+[Configuration Files](Library-Internals#configurationfiles)
+
+[Internal Data Structures and Functions](Library-Internals#internal-data-structures-and-functions)
+
 ## File Handling
 
 To ease the handling of input and output data we introduced the possibility to
