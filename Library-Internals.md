@@ -64,7 +64,7 @@ Xtalsim requires information about each single element to distinguish atoms
 inside the lattice. These information are stored in the class PeriodicTable.
 To ease the handling It is possible to read the data from files. We already
 provided the most 
-common elements in the [XML](LibraryInternals#xml) and [JSON](LibraryInternals#json)
+common elements in the [XML](Library-Internals#xml) and [JSON](Library-Internals#json)
 format. The
 entries follow the following format: 
 
@@ -124,8 +124,7 @@ In the previous example we have used the class Material to define the material
 for the created lattice. We just stated that the material has to be defined
 somehow but not how it is actually done. There are different methods available
 but the most comfortable one is reading it from input files (more on these
-[here](LibraryInternals#filehandling)). For this purpose we already defined the most common
-materials (for details see \ref materialFiles "here").
+[here](Library-Internals#file-handling)). 
 Please note that the name is used to identify each material, so it should be
 chosen uniquely. The entries follow the shown structure:
 
@@ -206,4 +205,4 @@ const Material material=collection.getByName(<material_name>);
 ```
 
 To read the materials it is necessary to provide the earlier described
-[periodic table](LibraryInternals#periodictable) has to be provided.
+[periodic table](Library-Internals#periodictable) has to be provided.
