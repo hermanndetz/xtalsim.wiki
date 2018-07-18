@@ -206,3 +206,138 @@ const Material material=collection.getByName(<material_name>);
 
 To read the materials it is necessary to provide the earlier described
 [periodic table](Library-Internals#periodictable) has to be provided.
+
+## Internal Data Structures and Functions
+
+### Simulation Box
+
+The structure that shall be investigated is internally represented by a
+_SimulationBox_ object. It can be created easily by the command
+
+```C++
+SimulationBox simbox(dim);
+```
+
+where _dim_ represents the growth direction, which is perpendicular to the
+layer planes and has to be either
+(0,1,2). For better usability we decided to map these values to (1,2,3) in our
+reference implementations  as these are more intuitive. It is
+not possible to alter this value later on, meaning that a simulation box can
+only grow in one direction.
+
+To make simulation boxes reusable accross several applications it can be
+ex- and imported to and from files with the simple commands:
+
+```C++
+XmlHandler xmlHandler;
+std::shared_ptr<SimulationBox> simbox;
+xmlHandler.get(simbox, <Periodic Table>);
+
+// alter simulation box
+
+XmlHandler xmlHandlerOut;
+xmlHandlerOut2.set(*simbox, <Periodic Table>);
+xmlHandlerOut2.save(<File Name>);
+```
+
+### Lattice creation
+
+Once you have the simulation box object you can start creating the actual
+lattice. Currently only zincblende structures are supported. For that simply
+
+```C++
+simbox.createZincblende(count, material);
+```
+
+has to be called where _count_ defines how many atomic layers are
+created. If a lattice was already started the in-plane components are ignored
+and only the one in growth direction is used to extend the lattice. Note
+that every new material starts with a cation layer so it is 
+advised to set _count_ to an even number, such that the topmost layer is an
+anion one. The library allows in principle to stack two cation layers on top
+of each other, yet this will lead to undefined results as only cation-anion
+potentials are implemented at present.
+
+As the lattice is part of the [simulation box](Library-Internals#simulationbox) 
+it is automatically ex- and imported together with it.
+
+### Energy Calculation
+
+The total energy is used as a general metric to determine the stability of
+generated and modified lattices. To calculate it in a reasonable amount of
+time we utilizte Tersoff Potentials, which have several parameters. The 
+input files follow the format:
+
+__XML__
+
+```xml
+<?xml version="1.0"?>
+<tersoff>
+    <global>
+        <Rcut>Double</Rcut>
+        <RcutConventional>Double</RcutConventional>
+        <DD>Double</DD>
+    </global>
+    <potential>
+        <name>Stringe</name>
+	    <element1>String</element1>
+        <proton1>Integer</proton1>
+        <neutron1>Integer</neutron1>
+	    <element2>String</element2>
+        <proton2>Integer</proton2>
+	    <neutron2>Integer</neutron2>
+        <mode>String</mode>
+        <gamma>Double</gamma>
+        <S>Double</S>
+        <beta>Double</beta>
+        <delta>Double</delta>
+        <D0>Double</D0>
+        <R0>Double</R0>
+        <C>Double</C>
+        <D>Double</D>
+        <H>Double</H>
+        <N>Double</N>
+        <Rcut>Double</Rcut>
+        <DD>Double</DD>
+        <lambda>Double</lambda>
+    </potential>
+</tersoff>
+```
+
+__JSON__
+
+```json
+{
+	"tersoff" : 
+	[
+		{
+			"A" : Double,
+			"B" : Double,
+			"C" : Double,
+			"D" : Double,
+			"D0" : Double,
+			"DD" : Double,
+			"H" : Double,
+			"N" : Double,
+			"R0" : Double,
+			"Rcut" : Double,
+			"S" : Double,
+			"beta" : Double,
+			"delta" : Double,
+			"element1" : String,
+			"element2" : String,
+			"gamma" : Double,
+			"lambda" : Double,
+			"lambda3" : Double,
+			"mode" : String,
+			"mu" : Double,
+			"name" : String,
+			"neutron1" : Integer,
+			"neutron2" : Integer,
+			"proton1" : Integer,
+			"proton2" : Integer
+		}
+	]
+}
+```
+
