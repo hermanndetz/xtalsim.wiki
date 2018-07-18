@@ -1,7 +1,7 @@
-[__Home__](Home.md) \
-[__Applications__](Applications.md) \
-[__Library Internals__](Library-Internals.md) \
-[__Embedded Libraries__](Embedded-Libraries.md)
+[__Home__](Home) \
+[__Applications__](Applications) \
+[__Library Internals__](Library-Internals) \
+[__Embedded Libraries__](Embedded-Libraries)
 
-[__Publications__](Publications.md) \
-[__Acknowledgments__](Acknowledgements.md)
+[__Publications__](Publications) \
+[__Acknowledgments__](Acknowledgements)
