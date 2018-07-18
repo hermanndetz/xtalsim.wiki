@@ -3,8 +3,8 @@ a higher level of control when running simulations.
 
 __Quick Links__
 
-[File Handling](Library-Internals#filehandling) \
-[Configuration Files](Library-Internals#configurationfiles) \
+[File Handling](Library-Internals#file-handling) \
+[Configuration Files](Library-Internals#configuration-files) \
 [Internal Data Structures and Functions](Library-Internals#internal-data-structures-and-functions)
 
 ## File Handling
