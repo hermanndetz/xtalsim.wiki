@@ -1,4 +1,4 @@
-The following list contains publications that were realized with xtalsim (or its pre-versions).
+The following list contains publications (or their pre-versions) that were realized with xtalsim.
 
 ## 2016
 
